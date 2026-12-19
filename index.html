@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Ruby Client - a modern Minecraft Java Edition launcher."
+    />
+    <title>Ruby Client</title>
+    <script>
+      (() => {
+        try {
+          const settings = JSON.parse(
+            localStorage.getItem("blocklauncher.settings") || "{}",
+          );
+          document.documentElement.dataset.theme =
+            settings["appearance.theme"] === "light" ? "light" : "dark";
+          if (settings["appearance.customThemeId"]) {
+            const tokens = JSON.parse(
+              settings["appearance.customThemeTokens"] || "{}",
+            );
+            const allowed = [
+              "--app-background",
+              "--panel",
+              "--panel-light",
+              "--border",
+              "--muted",
+              "--muted-light",
+              "--text",
+              "--input-background",
+              "--input-text",
+              "--input-placeholder",
+              "--sidebar-background",
+              "--dialog-background",
+              "--card-background",
+              "--button-background",
+              "--button-text",
+              "--surface-hover",
+              "--accent-soft",
+              "--accent-glow",
+              "--accent-active",
+            ];
+            allowed.forEach((name) => {
+              const value = tokens[name];
+              if (
+                typeof value === "string" &&
+                (/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(
+                  value,
+                ) ||
+                  /^rgba?\([0-9,.%\s]+\)$/.test(value))
+              ) {
+                document.documentElement.style.setProperty(name, value);
+              }
+            });
+          }
+        } catch {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <div class="brand" data-rainbow-logo>
+          <div class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <span class="brand-name">Ruby Client</span>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item is-active" data-page="home" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+              <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            </svg>
+            <span>Home</span>
+          </button>
+          <button class="nav-item" data-page="play" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <polygon points="6 3 20 12 6 21 6 3" />
+            </svg>
+            <span>Play</span>
+          </button>
+          <button class="nav-item" data-page="store" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9h18l-2 11H5L3 9Z" />
+              <path d="M7 9a5 5 0 0 1 10 0" />
+            </svg>
+            <span>Store</span>
+          </button>
+          <button class="nav-item" data-page="logs" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="4 17 10 11 4 5" />
+              <line x1="12" x2="20" y1="19" y2="19" />
+            </svg>
+            <span>Logs</span>
+          </button>
+          <button class="nav-item" data-page="settings" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 7h-9" />
+              <path d="M14 17H5" />
+              <circle cx="17" cy="17" r="3" />
+              <circle cx="7" cy="7" r="3" />
+            </svg>
+            <span>Settings</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="status-dot" aria-hidden="true"></div>
+          <span>mrcoderboi was here</span>
+        </div>
+      </aside>
+
+      <main class="main-content" id="main-content" tabindex="-1"></main>
+    </div>
+  </body>
+</html>
